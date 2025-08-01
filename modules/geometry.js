@@ -1,0 +1,143 @@
+"use strict";
+var __extends = (this && this.__extends) || (function () {
+    var extendStatics = function (d, b) {
+        extendStatics = Object.setPrototypeOf ||
+            ({ __proto__: [] } instanceof Array && function (d, b) { d.__proto__ = b; }) ||
+            function (d, b) { for (var p in b) if (Object.prototype.hasOwnProperty.call(b, p)) d[p] = b[p]; };
+        return extendStatics(d, b);
+    };
+    return function (d, b) {
+        if (typeof b !== "function" && b !== null)
+            throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
+        extendStatics(d, b);
+        function __() { this.constructor = d; }
+        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+    };
+})();
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Page = void 0;
+/**
+ * Keep track of the **absolute** position in the area of the page
+ *  - the vertical axis start from 0 at the top side of the page
+ *  - the horizontal axis start from 0 at the left side of the page
+ */
+var Position = /** @class */ (function () {
+    function Position(x, y) {
+        x ? this.curX = x : this.curX = 0;
+        y ? this.curY = y : this.curY = 0;
+    }
+    Object.defineProperty(Position.prototype, "X", {
+        get: function () {
+            return this.curX;
+        },
+        enumerable: false,
+        configurable: true
+    });
+    Object.defineProperty(Position.prototype, "Y", {
+        get: function () {
+            return this.curY;
+        },
+        enumerable: false,
+        configurable: true
+    });
+    Object.defineProperty(Position.prototype, "position", {
+        /**
+         * ### keep track of the cursor
+         * uses a coordinate system x -> horizontal; y -> vertical; negative value are not allowed
+         * Vertical axis grow towards the bottom, horizontal axis grows from left to right
+         * origin is in top left corner of the area
+         */
+        get: function () {
+            return { x: this.curX, y: this.curY };
+        },
+        set: function (p) {
+            if (p.x && p.x >= 0)
+                this.curX = p.x;
+            if (p.y && p.y >= 0)
+                this.curY = p.y;
+        },
+        enumerable: false,
+        configurable: true
+    });
+    return Position;
+}());
+/**
+ * ### Page
+ * defines page's dimensions and
+ * @property {number} heigth
+ */
+//#region class Page
+var Page = /** @class */ (function (_super) {
+    __extends(Page, _super);
+    /**
+     *
+     * @param heigth Total heigth of the page
+     * @param width Total width of the page
+     * @param margins Space left blank for each side
+     */
+    function Page(heigth, width, margins) {
+        var _a, _b;
+        var _this = _super.call(this, (_a = margins === null || margins === void 0 ? void 0 : margins.left) !== null && _a !== void 0 ? _a : 10, (_b = margins === null || margins === void 0 ? void 0 : margins.top) !== null && _b !== void 0 ? _b : 10) || this;
+        _this.heigth = heigth;
+        _this.width = width;
+        return _this;
+    }
+    Object.defineProperty(Page.prototype, "pageHeigth", {
+        /**
+         * Usable heigth in the page
+         */
+        get: function () {
+            return this.heigth - this.margins.top - this.margins.bottom;
+        },
+        enumerable: false,
+        configurable: true
+    });
+    Object.defineProperty(Page.prototype, "pageWith", {
+        /**
+         * Usable width in the page
+         */
+        get: function () {
+            return this.width - this.margins.left - this.margins.right;
+        },
+        enumerable: false,
+        configurable: true
+    });
+    /**
+     *
+     * @param add
+     */
+    Page.prototype.increase = function (add) {
+        var newCur = {
+            x: this.X + add.x,
+            y: this.Y + add.y
+        };
+        this.inbound(newCur);
+        this.position = newCur;
+    };
+    /**
+     * ### Position check
+     * @param newPosition position to check
+     * @returns true if the cursor is inside the page
+     * @throws out of bound error
+     */
+    //#region inbound
+    Page.prototype.inbound = function (newPosition) {
+        var inMaxWidth = newPosition.x <= (this.width - this.margins.right);
+        var inMinWidth = newPosition.x >= this.margins.left;
+        var inMaxHeigth = newPosition.y <= (this.heigth - this.margins.bottom);
+        var inMinHeigth = newPosition.y >= this.margins.top;
+        var errorStr = 'Out Of Bound Cursor - ';
+        if (!inMaxWidth)
+            throw new Error(errorStr + 'right side');
+        if (!inMinWidth)
+            throw new Error(errorStr + 'left side');
+        if (!inMaxHeigth)
+            throw new Error(errorStr + 'bottom side');
+        if (!inMinHeigth)
+            throw new Error(errorStr + 'top side');
+        return (inMaxWidth && inMinWidth && inMaxHeigth && inMinHeigth);
+    };
+    return Page;
+}(Position));
+exports.Page = Page;
+//#endregion class Page

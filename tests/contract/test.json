@@ -8,7 +8,7 @@
         "dimensione": 8,
         "colore": "#000000",
         "style": "bold, normal",
-        "installPath": "./Montserrat-Bold.ttf, ./Montserrat-Regular.ttf"
+        "installPath": "./fonts/Montserrat-Bold.ttf, ./fonts/Montserrat-Regular.ttf"
       },
       {
         "id": "helvetica_10",
