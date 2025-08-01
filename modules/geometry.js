@@ -22,9 +22,11 @@ exports.Page = void 0;
  *  - the horizontal axis start from 0 at the left side of the page
  */
 var Position = /** @class */ (function () {
-    function Position(x, y) {
+    function Position(x, y, debug) {
+        if (debug === void 0) { debug = false; }
         x ? this.curX = x : this.curX = 0;
         y ? this.curY = y : this.curY = 0;
+        this.debug = debug;
     }
     Object.defineProperty(Position.prototype, "X", {
         get: function () {
@@ -59,6 +61,24 @@ var Position = /** @class */ (function () {
         enumerable: false,
         configurable: true
     });
+    Object.defineProperty(Position.prototype, "mira", {
+        get: function () {
+            if (this.debug) {
+                console.log("Cursor at: x = ", this.X, "y = ", this.Y);
+                return {
+                    circle: { xc: this.X, yc: this.Y, r: 2.5 },
+                    lines: [
+                        { x01: this.X - 5, y01: this.Y, x02: this.X + 5, y02: this.Y },
+                        { x11: this.X, y11: this.Y - 5, x12: this.X, y12: this.Y + 5 }
+                    ]
+                };
+            }
+            else
+                return {};
+        },
+        enumerable: false,
+        configurable: true
+    });
     return Position;
 }());
 /**
@@ -75,9 +95,10 @@ var Page = /** @class */ (function (_super) {
      * @param width Total width of the page
      * @param margins Space left blank for each side
      */
-    function Page(heigth, width, margins) {
+    function Page(heigth, width, margins, debug) {
+        if (debug === void 0) { debug = false; }
         var _a, _b;
-        var _this = _super.call(this, (_a = margins === null || margins === void 0 ? void 0 : margins.left) !== null && _a !== void 0 ? _a : 10, (_b = margins === null || margins === void 0 ? void 0 : margins.top) !== null && _b !== void 0 ? _b : 10) || this;
+        var _this = _super.call(this, (_a = margins === null || margins === void 0 ? void 0 : margins.left) !== null && _a !== void 0 ? _a : 10, (_b = margins === null || margins === void 0 ? void 0 : margins.top) !== null && _b !== void 0 ? _b : 10, debug) || this;
         _this.heigth = heigth;
         _this.width = width;
         return _this;

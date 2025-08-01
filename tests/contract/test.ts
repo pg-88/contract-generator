@@ -33,11 +33,13 @@ let runTest = (cleanAfter: boolean = false) => {
   console.log("Inizio Test");
 
   const testDoc = new Document({
-    path: "./test.json"
-  });
-  
+    // path: "./test.json",
+    config: config,
+  }, true);
+
   let d = testDoc.debug;
-  d.text("Hello World!", 50, 50);
+
+  // d.text("Hello World!", 50, 50);
   // console.log("Fonts: ", d.getFontList());
 
   const data = d.output("arraybuffer");
@@ -57,5 +59,5 @@ let jsonTest = () => {
 }
 
 
-runTest(true);
+runTest();
 // jsonTest();

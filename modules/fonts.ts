@@ -3,9 +3,9 @@ import * as path from 'path';
 
 import jsPDF from "jspdf";
 
-import { 
-  IFontObj, 
-  IFontConfig 
+import {
+  IFontObj,
+  IFontConfig
 } from "./fonts.interfaces";
 
 
@@ -13,9 +13,9 @@ import {
  * Install, retrive and keeps track of the configuration for the font in the document
  */
 export class Fonts {
-  
+
   private fontList: IFontObj;
-  private fontConfig: IFontConfig[]; 
+  private fontConfig: IFontConfig[];
   private doc: jsPDF;
 
   constructor(doc: jsPDF, configFont?: IFontConfig[]) {
@@ -26,7 +26,7 @@ export class Fonts {
       this.installFont();
     } else this.fontConfig = [];
   }
-  
+
   set definedFonts(input: IFontConfig[]) {
     this.fontConfig.push(...input);
     this.installFont();
@@ -37,7 +37,7 @@ export class Fonts {
    * and saves the configuration for later use
    */
   installFont() {
-     try {
+    try {
       for (const f of this.fontConfig) {
         if (f.installPath) {
           const fontPaths = f.installPath.split(',');
@@ -65,17 +65,48 @@ export class Fonts {
     }
   }
 
+  /**
+   * set font to 'default' if one default is given in the configuration
+   * otherwise set font to the first found on getFontList
+   */
   get default() {
-    let fontDefault = Object.entries(this.fontList)[0];
-    this.doc.setFont(fontDefault[0]);
+    if (this.fontConfig.find(el => el.id == 'default')) {
+      this.applyFont('default');
+    } else {
+      let fontDefault = Object.entries(this.fontList)[0];
+      this.doc.setFont(fontDefault[0]);
+    }
     return this.doc.getFont();
   }
 
-  applyFont(id: string) {
-    const selFont = this.fontConfig.find(el => el.id == id);
-    if (!selFont) throw new Error("Font not present in the system");
-    this.doc.setFont(selFont.id);
-    
+  /**
+   * 
+   * @param id name of the configuration, must be defined in the config
+   * @param params parameters passed for this font
+   */
+  applyFont(
+    id?: string,
+    params?: {
+      name: string;
+      size: number;
+      color?: string;
+      style?: string;
+    }) {
+    let selFont: IFontConfig;
+    if (id) {
+      selFont = this.fontConfig.find(el => el.id == id);
+    }
+    else if (params) {
+      selFont = {
+        id: params.name,
+        name: params.name,
+        size: params.size,
+        style: params.style
+      }
+    } else throw new Error("__FONT__ No font can be apply; arg_error");
+    this.doc.setFont(selFont.id, selFont.style);
+    this.doc.setFontSize(selFont.size);
   }
+  
 
 }

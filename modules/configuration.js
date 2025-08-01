@@ -81,7 +81,6 @@ var Configuration = /** @class */ (function (_super) {
             // legacy json structure for configuration
             if (jsonObj.impostazioniPagina)
                 jsonObj = mapLegacyConfigFile(jsonObj);
-            console.log("init config: ", jsonObj);
             this.docConfig = jsonObj;
         }
         else {
@@ -107,7 +106,6 @@ exports.Configuration = Configuration;
  */
 var mapLegacyConfigFile = function (obj) {
     var _a, _b, _c, _d, _e, _f, _g, _h;
-    console.log("Mapper function: ", obj);
     var result = {
         fileName: "Document",
         version: (_a = obj['versione']) !== null && _a !== void 0 ? _a : undefined,

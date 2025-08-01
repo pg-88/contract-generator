@@ -14,10 +14,6 @@ var Parser = /** @class */ (function () {
         get: function () {
             return [{
                     type: 'text',
-                    x: 40,
-                    y: 40,
-                    w: 32,
-                    h: 15,
                     content: "Hello World!"
                 }];
         },

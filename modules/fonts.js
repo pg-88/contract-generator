@@ -61,19 +61,45 @@ var Fonts = /** @class */ (function () {
         }
     };
     Object.defineProperty(Fonts.prototype, "default", {
+        /**
+         * set font to 'default' if one default is given in the configuration
+         * otherwise set font to the first found on getFontList
+         */
         get: function () {
-            var fontDefault = Object.entries(this.fontList)[0];
-            this.doc.setFont(fontDefault[0]);
+            if (this.fontConfig.find(function (el) { return el.id == 'default'; })) {
+                this.applyFont('default');
+            }
+            else {
+                var fontDefault = Object.entries(this.fontList)[0];
+                this.doc.setFont(fontDefault[0]);
+            }
             return this.doc.getFont();
         },
         enumerable: false,
         configurable: true
     });
-    Fonts.prototype.applyFont = function (id) {
-        var selFont = this.fontConfig.find(function (el) { return el.id == id; });
-        if (!selFont)
-            throw new Error("Font not present in the system");
-        this.doc.setFont(selFont.id);
+    /**
+     *
+     * @param id name of the configuration, must be defined in the config
+     * @param params parameters passed for this font
+     */
+    Fonts.prototype.applyFont = function (id, params) {
+        var selFont;
+        if (id) {
+            selFont = this.fontConfig.find(function (el) { return el.id == id; });
+        }
+        else if (params) {
+            selFont = {
+                id: params.name,
+                name: params.name,
+                size: params.size,
+                style: params.style
+            };
+        }
+        else
+            throw new Error("__FONT__ No font can be apply; arg_error");
+        this.doc.setFont(selFont.id, selFont.style);
+        this.doc.setFontSize(selFont.size);
     };
     return Fonts;
 }());

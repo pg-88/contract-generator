@@ -9,10 +9,12 @@ import { ICursor, IMargins } from "./geometry.interfaces";
 class Position {
   private curX: number;
   private curY: number;
+  private debug: boolean;
 
-  constructor(x: number | undefined, y: number | undefined) {
+  constructor(x: number | undefined, y: number | undefined, debug: boolean = false) {
     x ? this.curX = x : this.curX = 0;
     y ? this.curY = y : this.curY = 0;
+    this.debug = debug;
   }
 
   get X(): number {
@@ -28,14 +30,27 @@ class Position {
    * Vertical axis grow towards the bottom, horizontal axis grows from left to right
    * origin is in top left corner of the area
    */
-  get position (): ICursor {
-    return {x: this.curX, y: this.curY};
+  get position(): ICursor {
+    return { x: this.curX, y: this.curY };
   }
   set position(p: ICursor) {
     if (p.x && p.x >= 0)
       this.curX = p.x;
     if (p.y && p.y >= 0)
       this.curY = p.y;
+  }
+
+  get mira() {
+    if (this.debug){
+      console.log("Cursor at: x = ", this.X, "y = ", this.Y);
+      return {
+        circle: {xc: this.X, yc: this.Y, r: 2.5},
+        lines: [
+          {x01: this.X - 5, y01: this.Y, x02: this.X + 5, y02: this.Y},
+          {x11: this.X, y11: this.Y - 5, x12: this.X, y12: this.Y + 5}
+        ]
+      }
+    } else return {};
   }
 }
 
@@ -56,8 +71,8 @@ export class Page extends Position {
    * @param width Total width of the page
    * @param margins Space left blank for each side
    */
-  constructor(heigth: number, width: number, margins: IMargins) {
-    super(margins?.left ?? 10, margins?.top ?? 10);
+  constructor(heigth: number, width: number, margins: IMargins, debug: boolean = false) {
+    super(margins?.left ?? 10, margins?.top ?? 10, debug);
     this.heigth = heigth;
     this.width = width;
   }
@@ -65,14 +80,14 @@ export class Page extends Position {
   /**
    * Usable heigth in the page
    */
-  get pageHeigth (): number {
+  get pageHeigth(): number {
     return this.heigth - this.margins.top - this.margins.bottom;
   }
 
   /**
    * Usable width in the page
    */
-  get pageWith (): number {
+  get pageWith(): number {
     return this.width - this.margins.left - this.margins.right;
   }
 
@@ -88,7 +103,7 @@ export class Page extends Position {
     this.inbound(newCur);
     this.position = newCur;
   }
-  
+
   /**
    * ### Position check
    * @param newPosition position to check
@@ -109,6 +124,8 @@ export class Page extends Position {
     return (inMaxWidth && inMinWidth && inMaxHeigth && inMinHeigth);
   }
   //#endregion inbound
-  
+
+
+
 }
 //#endregion class Page

@@ -142,9 +142,14 @@ export interface IText extends IElement{
   type: 'text';
   content: string | string[];
   fontId?: string;
-  /** overwrite the color of the font configuration */
+  /** when fontId is not given */
+  fontName?: string;
+  /** when fontId is not given */
   fontColor?: string;
+  /** when fontId is not given */
   fontStyle?: string;
+  /** when fontId is not given */
+  fontSize?: number;
   offsetX?: number;
   offsetY?: number;
   baseline?: 'alphabetic' | 'bottom' | 'hanging' | 'ideographic' | 'middle' | 'top';

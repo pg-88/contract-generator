@@ -132,5 +132,4 @@ dist
 # Test files
 tests/*/*.png
 tests/*/*.pdf
-tests/*.png
-tests/*.pdf
+tests/contract/fonts

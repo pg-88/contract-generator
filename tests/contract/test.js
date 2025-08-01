@@ -30,10 +30,11 @@ var runTest = function (cleanAfter) {
     if (cleanAfter === void 0) { cleanAfter = false; }
     console.log("Inizio Test");
     var testDoc = new document_1.Document({
-        path: "./test.json"
-    });
+        // path: "./test.json",
+        config: config,
+    }, true);
     var d = testDoc.debug;
-    d.text("Hello World!", 50, 50);
+    // d.text("Hello World!", 50, 50);
     // console.log("Fonts: ", d.getFontList());
     var data = d.output("arraybuffer");
     var buffer = Buffer.from(data);
@@ -48,5 +49,5 @@ var jsonTest = function () {
     // const buffer = Buffer.from(data);
     // writeFileSync("./testPDF.pdf", buffer);
 };
-runTest(true);
+runTest();
 // jsonTest();
