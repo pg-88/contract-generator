@@ -5,8 +5,7 @@ var fs_1 = require("fs");
 var config = {
     fileName: "Test",
     version: "0.0.1",
-    format: 'a3',
-    orientation: 'p',
+    format: 'a4',
     fonts: [
         {
             id: "montserratBlack",
@@ -24,17 +23,24 @@ var config = {
             style: "normal, bold",
             installPath: "./fonts/ArialCEItalic.ttf, ./fonts/ArialCEItalic.ttf"
         }
-    ]
+    ],
+    margins: {
+        top: 20,
+        left: 30,
+        right: 20,
+        bottom: 80
+    }
 };
 var runTest = function (cleanAfter) {
     if (cleanAfter === void 0) { cleanAfter = false; }
-    console.log("Inizio Test");
+    console.log("Test started");
+    var content = "<|type: text; fontId: montserratBlack|>Hello World!<||><|type: text; fontId: monserratBlack; fontStyle: bold|>";
     var testDoc = new document_1.Document({
         // path: "./test.json",
+        plainText: content,
         config: config,
     }, true);
     var d = testDoc.debug;
-    // d.text("Hello World!", 50, 50);
     // console.log("Fonts: ", d.getFontList());
     var data = d.output("arraybuffer");
     var buffer = Buffer.from(data);

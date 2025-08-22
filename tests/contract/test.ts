@@ -6,8 +6,7 @@ import { IDocumentConfig } from "../../modules/document.interfaces";
 const config: IDocumentConfig = {
   fileName: "Test",
   version: "0.0.1",
-  format: 'a3',
-  orientation: 'p',
+  format: 'a4',
   fonts: [
     {
       id: "montserratBlack",
@@ -17,7 +16,7 @@ const config: IDocumentConfig = {
       style: "normal",
       installPath: "./fonts/Montserrat-Regular.ttf"
     },
-        {
+    {
       id: "arial",
       name: "arialPink",
       size: 8,
@@ -25,21 +24,28 @@ const config: IDocumentConfig = {
       style: "normal, bold",
       installPath: "./fonts/ArialCEItalic.ttf, ./fonts/ArialCEItalic.ttf"
     }
-  ]
+  ],
+  margins: {
+    top: 20,
+    left: 30,
+    right: 20,
+    bottom: 80
+  }
 }
 
 
-let runTest = (cleanAfter: boolean = false) => {
-  console.log("Inizio Test");
 
+let runTest = (cleanAfter: boolean = false) => {
+  console.log("Test started");
+
+  let content = `<|type: text; fontId: montserratBlack|>Hello World!<||><|type: text; fontId: monserratBlack; fontStyle: bold|>`
   const testDoc = new Document({
     // path: "./test.json",
+    plainText: content,
     config: config,
   }, true);
 
   let d = testDoc.debug;
-
-  // d.text("Hello World!", 50, 50);
   // console.log("Fonts: ", d.getFontList());
 
   const data = d.output("arraybuffer");

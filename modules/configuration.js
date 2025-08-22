@@ -40,7 +40,7 @@ var DEFAULT_CONFIGURATION = {
     lineGap: 1,
     indent: 2,
     boxConfig: {
-        background: '#949494ff',
+        background: '#949494',
         radius: 4,
         padding: 2
     }

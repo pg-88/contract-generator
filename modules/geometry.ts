@@ -1,5 +1,5 @@
 import { ICursor, IMargins } from "./geometry.interfaces";
-
+import { CursorOutOfBoundsError } from "./errors/cursor.error";
 
 /**
  * Keep track of the **absolute** position in the area of the page
@@ -41,13 +41,13 @@ class Position {
   }
 
   get mira() {
-    if (this.debug){
+    if (this.debug) {
       console.log("Cursor at: x = ", this.X, "y = ", this.Y);
       return {
-        circle: {xc: this.X, yc: this.Y, r: 2.5},
+        circle: { xc: this.X, yc: this.Y, r: 4.5 },
         lines: [
-          {x01: this.X - 5, y01: this.Y, x02: this.X + 5, y02: this.Y},
-          {x11: this.X, y11: this.Y - 5, x12: this.X, y12: this.Y + 5}
+          { x01: this.X - 5, y01: this.Y, x02: this.X + 5, y02: this.Y },
+          { x11: this.X, y11: this.Y - 5, x12: this.X, y12: this.Y + 5 }
         ]
       }
     } else return {};
@@ -57,38 +57,53 @@ class Position {
 /**
  * ### Page
  * defines page's dimensions and 
- * @property {number} heigth
+ * @property {number} height
  */
 //#region class Page
 export class Page extends Position {
-  private heigth: number;
+  private height: number;
   private width: number;
   private margins: IMargins;
 
   /**
    * 
-   * @param heigth Total heigth of the page
+   * @param height Total height of the page
    * @param width Total width of the page
    * @param margins Space left blank for each side
    */
-  constructor(heigth: number, width: number, margins: IMargins, debug: boolean = false) {
+  constructor(height: number, width: number, margins: IMargins, debug: boolean = false) {
     super(margins?.left ?? 10, margins?.top ?? 10, debug);
-    this.heigth = heigth;
-    this.width = width;
+    this.height = Number(height);
+    this.width = Number(width);
+    this.margins = {
+      top: Number(margins?.top ?? 10),
+      right: Number(margins?.right ?? 10),
+      bottom: Number(margins?.bottom ?? 10),
+      left: Number(margins?.left ?? 10),
+    };
   }
 
   /**
-   * Usable heigth in the page
+   * Usable height in the page
    */
-  get pageHeigth(): number {
-    return this.heigth - this.margins.top - this.margins.bottom;
+  get pageheight(): number {
+    return this.height - this.margins.top - this.margins.bottom;
   }
 
   /**
    * Usable width in the page
    */
-  get pageWith(): number {
+  get pageWidth(): number {
     return this.width - this.margins.left - this.margins.right;
+  }
+
+  /**
+   * Return the maxium space left on a line given the actual horizontal position of the cursor
+   * @param curX 
+   * @returns 
+   */
+  lineFreeSpaceRight(curX: number): number {
+    return this.width - curX - this.margins.right;
   }
 
   /**
@@ -96,12 +111,17 @@ export class Page extends Position {
    * @param add 
    */
   increase(add: ICursor) {
-    const newCur: ICursor = {
-      x: this.X + add.x,
-      y: this.Y + add.y
-    };
-    this.inbound(newCur);
-    this.position = newCur;
+    try {
+      const newCur: ICursor = {
+        x: this.X + (Number(add.x) || 0),
+        y: this.Y + (Number(add.y) || 0)
+      };
+      this.inbound(newCur);
+      this.position = newCur;
+      return {};
+    } catch (err) {
+      throw err;
+    }
   }
 
   /**
@@ -114,18 +134,15 @@ export class Page extends Position {
   inbound(newPosition: ICursor): boolean {
     const inMaxWidth = newPosition.x <= (this.width - this.margins.right);
     const inMinWidth = newPosition.x >= this.margins.left;
-    const inMaxHeigth = newPosition.y <= (this.heigth - this.margins.bottom);
-    const inMinHeigth = newPosition.y >= this.margins.top;
-    const errorStr = 'Out Of Bound Cursor - ';
-    if (!inMaxWidth) throw new Error(errorStr + 'right side');
-    if (!inMinWidth) throw new Error(errorStr + 'left side');
-    if (!inMaxHeigth) throw new Error(errorStr + 'bottom side');
-    if (!inMinHeigth) throw new Error(errorStr + 'top side');
-    return (inMaxWidth && inMinWidth && inMaxHeigth && inMinHeigth);
+    const inMaxHeight = newPosition.y <= (this.height - this.margins.bottom);
+    const inMinHeight = newPosition.y >= this.margins.top;
+    if (!inMaxWidth) throw new CursorOutOfBoundsError('right', { x: newPosition.x, y: newPosition.y });
+    if (!inMinWidth) throw new CursorOutOfBoundsError('left', { x: newPosition.x, y: newPosition.y });
+    if (!inMaxHeight) throw new CursorOutOfBoundsError('bottom', { x: newPosition.x, y: newPosition.y });
+    if (!inMinHeight) throw new CursorOutOfBoundsError('top', { x: newPosition.x, y: newPosition.y });
+    return true;
   }
   //#endregion inbound
-
-
 
 }
 //#endregion class Page

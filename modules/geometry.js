@@ -16,6 +16,7 @@ var __extends = (this && this.__extends) || (function () {
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Page = void 0;
+var cursor_error_1 = require("./errors/cursor.error");
 /**
  * Keep track of the **absolute** position in the area of the page
  *  - the vertical axis start from 0 at the top side of the page
@@ -66,7 +67,7 @@ var Position = /** @class */ (function () {
             if (this.debug) {
                 console.log("Cursor at: x = ", this.X, "y = ", this.Y);
                 return {
-                    circle: { xc: this.X, yc: this.Y, r: 2.5 },
+                    circle: { xc: this.X, yc: this.Y, r: 4.5 },
                     lines: [
                         { x01: this.X - 5, y01: this.Y, x02: this.X + 5, y02: this.Y },
                         { x11: this.X, y11: this.Y - 5, x12: this.X, y12: this.Y + 5 }
@@ -84,36 +85,42 @@ var Position = /** @class */ (function () {
 /**
  * ### Page
  * defines page's dimensions and
- * @property {number} heigth
+ * @property {number} height
  */
 //#region class Page
 var Page = /** @class */ (function (_super) {
     __extends(Page, _super);
     /**
      *
-     * @param heigth Total heigth of the page
+     * @param height Total height of the page
      * @param width Total width of the page
      * @param margins Space left blank for each side
      */
-    function Page(heigth, width, margins, debug) {
+    function Page(height, width, margins, debug) {
         if (debug === void 0) { debug = false; }
-        var _a, _b;
+        var _a, _b, _c, _d, _e, _f;
         var _this = _super.call(this, (_a = margins === null || margins === void 0 ? void 0 : margins.left) !== null && _a !== void 0 ? _a : 10, (_b = margins === null || margins === void 0 ? void 0 : margins.top) !== null && _b !== void 0 ? _b : 10, debug) || this;
-        _this.heigth = heigth;
-        _this.width = width;
+        _this.height = Number(height);
+        _this.width = Number(width);
+        _this.margins = {
+            top: Number((_c = margins === null || margins === void 0 ? void 0 : margins.top) !== null && _c !== void 0 ? _c : 10),
+            right: Number((_d = margins === null || margins === void 0 ? void 0 : margins.right) !== null && _d !== void 0 ? _d : 10),
+            bottom: Number((_e = margins === null || margins === void 0 ? void 0 : margins.bottom) !== null && _e !== void 0 ? _e : 10),
+            left: Number((_f = margins === null || margins === void 0 ? void 0 : margins.left) !== null && _f !== void 0 ? _f : 10),
+        };
         return _this;
     }
-    Object.defineProperty(Page.prototype, "pageHeigth", {
+    Object.defineProperty(Page.prototype, "pageheight", {
         /**
-         * Usable heigth in the page
+         * Usable height in the page
          */
         get: function () {
-            return this.heigth - this.margins.top - this.margins.bottom;
+            return this.height - this.margins.top - this.margins.bottom;
         },
         enumerable: false,
         configurable: true
     });
-    Object.defineProperty(Page.prototype, "pageWith", {
+    Object.defineProperty(Page.prototype, "pageWidth", {
         /**
          * Usable width in the page
          */
@@ -124,16 +131,30 @@ var Page = /** @class */ (function (_super) {
         configurable: true
     });
     /**
+     * Return the maxium space left on a line given the actual horizontal position of the cursor
+     * @param curX
+     * @returns
+     */
+    Page.prototype.lineFreeSpaceRight = function (curX) {
+        return this.width - curX - this.margins.right;
+    };
+    /**
      *
      * @param add
      */
     Page.prototype.increase = function (add) {
-        var newCur = {
-            x: this.X + add.x,
-            y: this.Y + add.y
-        };
-        this.inbound(newCur);
-        this.position = newCur;
+        try {
+            var newCur = {
+                x: this.X + (Number(add.x) || 0),
+                y: this.Y + (Number(add.y) || 0)
+            };
+            this.inbound(newCur);
+            this.position = newCur;
+            return {};
+        }
+        catch (err) {
+            throw err;
+        }
     };
     /**
      * ### Position check
@@ -145,18 +166,17 @@ var Page = /** @class */ (function (_super) {
     Page.prototype.inbound = function (newPosition) {
         var inMaxWidth = newPosition.x <= (this.width - this.margins.right);
         var inMinWidth = newPosition.x >= this.margins.left;
-        var inMaxHeigth = newPosition.y <= (this.heigth - this.margins.bottom);
-        var inMinHeigth = newPosition.y >= this.margins.top;
-        var errorStr = 'Out Of Bound Cursor - ';
+        var inMaxHeight = newPosition.y <= (this.height - this.margins.bottom);
+        var inMinHeight = newPosition.y >= this.margins.top;
         if (!inMaxWidth)
-            throw new Error(errorStr + 'right side');
+            throw new cursor_error_1.CursorOutOfBoundsError('right', { x: newPosition.x, y: newPosition.y });
         if (!inMinWidth)
-            throw new Error(errorStr + 'left side');
-        if (!inMaxHeigth)
-            throw new Error(errorStr + 'bottom side');
-        if (!inMinHeigth)
-            throw new Error(errorStr + 'top side');
-        return (inMaxWidth && inMinWidth && inMaxHeigth && inMinHeigth);
+            throw new cursor_error_1.CursorOutOfBoundsError('left', { x: newPosition.x, y: newPosition.y });
+        if (!inMaxHeight)
+            throw new cursor_error_1.CursorOutOfBoundsError('bottom', { x: newPosition.x, y: newPosition.y });
+        if (!inMinHeight)
+            throw new cursor_error_1.CursorOutOfBoundsError('top', { x: newPosition.x, y: newPosition.y });
+        return true;
     };
     return Page;
 }(Position));

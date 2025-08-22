@@ -57,6 +57,10 @@ export interface IDocumentConfig {
    * default configuration for the text box (optional)
    */
   boxConfig?: IBoxConfig;
+  /**
+   * @deprecated old system for passing document content
+   */
+  contenuti?: Array<any> 
 }
 
 /**
@@ -140,7 +144,7 @@ export interface IElement {
 
 export interface IText extends IElement{
   type: 'text';
-  content: string | string[];
+  content: string;
   fontId?: string;
   /** when fontId is not given */
   fontName?: string;

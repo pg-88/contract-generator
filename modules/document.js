@@ -39,7 +39,9 @@ var Document = /** @class */ (function (_super) {
         }) || this;
         _this.pages = [];
         _this.initDoc(_this.docConfig);
-        _this.pages.push(new geometry_1.Page(_this.doc.internal.pageSize.getHeight(), _this.doc.internal.pageSize.getWidth(), _this.docConfig.margins, debug));
+        var firstPage = new geometry_1.Page(_this.doc.internal.pageSize.getHeight(), _this.doc.internal.pageSize.getWidth(), _this.docConfig.margins, debug);
+        _this.pages.push(firstPage);
+        _this.buildDoc();
         return _this;
     }
     /**
@@ -58,19 +60,24 @@ var Document = /** @class */ (function (_super) {
             options.orientation = config.orientation;
         this.doc = new jspdf_1.default(options);
         this.fonts = new fonts_1.Fonts(this.doc, config.fonts);
-        this.buildDoc();
     };
     Object.defineProperty(Document.prototype, "page", {
         /**
          * current page
          */
         get: function () {
-            return this.pages[this.pages.length - 1];
+            if (this.pages.length > 0) {
+                return this.pages[this.pages.length - 1];
+            }
+            else {
+                return this.pages[0];
+            }
         },
         enumerable: false,
         configurable: true
     });
     Document.prototype.buildDoc = function () {
+        // console.log("build doc -> elements: ", this.elements);
         for (var _i = 0, _a = this.elements; _i < _a.length; _i++) {
             var e = _a[_i];
             switch (e.type) {
@@ -98,8 +105,8 @@ var Document = /** @class */ (function (_super) {
      *
      */
     Document.prototype.writeText = function (text) {
+        var _a, _b, _c, _d, _e, _f;
         try {
-            console.log("Write text");
             this.fonts.applyFont(text.fontId, {
                 name: text.fontName,
                 size: text.fontSize,
@@ -109,16 +116,27 @@ var Document = /** @class */ (function (_super) {
             text.x = this.page.X;
             text.y = this.page.Y;
             this.drawMira();
-            this.doc.text(text.content, text.x, text.y, {
+            var txtOpt = {
                 baseline: text.baseline,
-                align: text.align
-            });
+                align: text.align,
+                maxWidth: this.page.lineFreeSpaceRight(this.page.X)
+            };
+            var _g = this.doc.getTextDimensions(text.content, txtOpt), w = _g.w, h = _g.h;
+            this.page.increase({ x: w, y: 0 });
+            if (this.page.lineFreeSpaceRight(this.page.X) < ((_b = (_a = this.docConfig.margins) === null || _a === void 0 ? void 0 : _a.right) !== null && _b !== void 0 ? _b : 10))
+                this.page.increase({ x: 0, y: h });
+            console.log("writing text: ", text.content.toString(), "\nposition x: ".concat(text.x, "; y: ").concat(text.y), "\noption: ", txtOpt);
+            this.doc.text(text.content.toString(), text.x, text.y, txtOpt);
         }
         catch (error) {
-            console.error("Writing text: ", error);
-        }
-        finally {
-            console.log("Reset font to default: ", this.fonts.default);
+            if (error.side === 'right') {
+                var lineHeight = Number((_c = this.docConfig.lineGap) !== null && _c !== void 0 ? _c : 5);
+                this.page.position = {
+                    x: (_f = (_e = (_d = this.docConfig) === null || _d === void 0 ? void 0 : _d.margins) === null || _e === void 0 ? void 0 : _e.left) !== null && _f !== void 0 ? _f : 10,
+                    y: this.page.Y + lineHeight
+                };
+                this.writeText(text);
+            }
         }
     };
     Object.defineProperty(Document.prototype, "debug", {
@@ -128,7 +146,6 @@ var Document = /** @class */ (function (_super) {
          */
         get: function () {
             try {
-                Math.pow(Math.E, 2);
                 return this.doc;
             }
             catch (error) {
@@ -146,7 +163,7 @@ var Document = /** @class */ (function (_super) {
                 width: Number(this.doc.getLineWidth())
             };
             this.doc.setDrawColor("#12fa21");
-            this.doc.setLineWidth(1.5);
+            this.doc.setLineWidth(0.25);
             var _a = this.page.mira, circle = _a.circle, lines = _a.lines;
             var _b = lines[0], x01 = _b.x01, y01 = _b.y01, x02 = _b.x02, y02 = _b.y02;
             this.doc.line(x01, y01, x02, y02);

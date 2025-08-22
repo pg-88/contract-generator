@@ -8,6 +8,7 @@ import {
   IFontConfig
 } from "./fonts.interfaces";
 
+var logLabel = '__FONTS__';
 
 /**
  * Install, retrive and keeps track of the configuration for the font in the document
@@ -52,7 +53,6 @@ export class Fonts {
 
             this.doc.addFileToVFS(fontFileName, base64Font);
             this.doc.addFont(fontFileName, f.id, style);
-            // console.info(`Registered font ${f.id} with style ${style}`);
           }
         }
       }
@@ -61,7 +61,6 @@ export class Fonts {
       throw new Error(error);
     } finally {
       this.fontList = this.doc.getFontList();
-      // console.log("Updated font list: ", this.fontList);
     }
   }
 
@@ -70,6 +69,10 @@ export class Fonts {
    * otherwise set font to the first found on getFontList
    */
   get default() {
+    //##############################################################
+    //##################### to fix #################################
+    /// vulnerability: using string default could create problems!!!
+    //##############################################################
     if (this.fontConfig.find(el => el.id == 'default')) {
       this.applyFont('default');
     } else {
@@ -84,29 +87,30 @@ export class Fonts {
    * @param id name of the configuration, must be defined in the config
    * @param params parameters passed for this font
    */
-  applyFont(
-    id?: string,
-    params?: {
-      name: string;
-      size: number;
-      color?: string;
-      style?: string;
-    }) {
-    let selFont: IFontConfig;
-    if (id) {
-      selFont = this.fontConfig.find(el => el.id == id);
-    }
-    else if (params) {
-      selFont = {
-        id: params.name,
-        name: params.name,
-        size: params.size,
-        style: params.style
+  applyFont(id?: string, params?: {
+    name: string;
+    size?: number;
+    color?: string;
+    style?: string;
+  }) {
+    try {
+      if (!id && !params.name) throw new Error(logLabel + " no valid parameters passed ");
+      // allow to overwrite the size defined in fontConfig
+      if (params.size) 
+        this.doc.setFontSize(params.size);
+      // allow to overwrite the color defined in fontConfig
+      if (params.color)
+        this.doc.setTextColor(params.color);
+      if (id) {
+        const font = this.fontConfig.find(el => el.id == id);
+        if (!font) throw new Error(logLabel + " font not found, maybe should be installed?");
+        this.doc.setFont(font.id, font.style);
+      } else {
+        this.doc.setFont(params.name, params.style);
       }
-    } else throw new Error("__FONT__ No font can be apply; arg_error");
-    this.doc.setFont(selFont.id, selFont.style);
-    this.doc.setFontSize(selFont.size);
+    } catch (error) {
+      console.error(error, logLabel + " applying default font");
+      this.default;
+    }
   }
-  
-
 }

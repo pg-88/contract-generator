@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.Fonts = void 0;
 var fs_1 = require("fs");
 var path = require("path");
+var logLabel = '__FONTS__';
 /**
  * Install, retrive and keeps track of the configuration for the font in the document
  */
@@ -46,7 +47,6 @@ var Fonts = /** @class */ (function () {
                         var fontFileName = "".concat(f.name, "-").concat(style, ".ttf");
                         this.doc.addFileToVFS(fontFileName, base64Font);
                         this.doc.addFont(fontFileName, f.id, style);
-                        // console.info(`Registered font ${f.id} with style ${style}`);
                     }
                 }
             }
@@ -57,7 +57,6 @@ var Fonts = /** @class */ (function () {
         }
         finally {
             this.fontList = this.doc.getFontList();
-            // console.log("Updated font list: ", this.fontList);
         }
     };
     Object.defineProperty(Fonts.prototype, "default", {
@@ -66,6 +65,10 @@ var Fonts = /** @class */ (function () {
          * otherwise set font to the first found on getFontList
          */
         get: function () {
+            //##############################################################
+            //##################### to fix #################################
+            /// vulnerability: using string default could create problems!!!
+            //##############################################################
             if (this.fontConfig.find(function (el) { return el.id == 'default'; })) {
                 this.applyFont('default');
             }
@@ -84,22 +87,29 @@ var Fonts = /** @class */ (function () {
      * @param params parameters passed for this font
      */
     Fonts.prototype.applyFont = function (id, params) {
-        var selFont;
-        if (id) {
-            selFont = this.fontConfig.find(function (el) { return el.id == id; });
+        try {
+            if (!id && !params.name)
+                throw new Error(logLabel + " no valid parameters passed ");
+            // allow to overwrite the size defined in fontConfig
+            if (params.size)
+                this.doc.setFontSize(params.size);
+            // allow to overwrite the color defined in fontConfig
+            if (params.color)
+                this.doc.setTextColor(params.color);
+            if (id) {
+                var font = this.fontConfig.find(function (el) { return el.id == id; });
+                if (!font)
+                    throw new Error(logLabel + " font not found, maybe should be installed?");
+                this.doc.setFont(font.id, font.style);
+            }
+            else {
+                this.doc.setFont(params.name, params.style);
+            }
         }
-        else if (params) {
-            selFont = {
-                id: params.name,
-                name: params.name,
-                size: params.size,
-                style: params.style
-            };
+        catch (error) {
+            console.error(error, logLabel + " applying default font");
+            this.default;
         }
-        else
-            throw new Error("__FONT__ No font can be apply; arg_error");
-        this.doc.setFont(selFont.id, selFont.style);
-        this.doc.setFontSize(selFont.size);
     };
     return Fonts;
 }());
