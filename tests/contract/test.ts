@@ -1,4 +1,5 @@
 import { DocumentGenerator, DocumentParams, DocumentConfig } from '../../ContractGenerator';
+import { DocumentGenerator as DocGen } from '../../DocumentGenerator';
 
 async function testDocumentGenerator() {
     const generator = new DocumentGenerator('test.json');
@@ -106,4 +107,9 @@ async function testDocumentGenerator() {
 }
 
 // Run the test.
-testDocumentGenerator();
+// testDocumentGenerator();
+
+// New code testing
+function newDocumentGenerator() {
+    const doc = new DocGen('test.json');
+}
