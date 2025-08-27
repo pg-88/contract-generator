@@ -4,11 +4,6 @@ import { promises as fs } from 'fs';
 import * as path from 'path';
 import { PDFDocument } from 'pdf-lib'
 
-export interface IPartiContratto {
-  fornitore: { denominazione: string; codiceFiscale: string; indirizzoCompleto: string; };
-  cliente: { denominazione: string; codiceFiscale: string; indirizzoCompleto: string; };
-}
-
 export interface DocumentParams {
   nomeFile: string;
   parti?: IPartiContratto;
@@ -20,18 +15,23 @@ export interface DocumentParams {
   numPagina?: {
     /**
      * label to put before the page nuber
-     */
-    label: string;
-    /**
-     * an ID of those defined in the document config
-     */
-    fontId?: string;
-    /**
-     * If present, the string is used between the page number and the total pages
-     * If not present the total will not be visible
-     */
-    totPages?: string;
-  }
+    */
+   label: string;
+   /**
+    * an ID of those defined in the document config
+   */
+  fontId?: string;
+  /**
+   * If present, the string is used between the page number and the total pages
+   * If not present the total will not be visible
+  */
+ totPages?: string;
+}
+}
+
+export interface IPartiContratto {
+  fornitore: { denominazione: string; codiceFiscale: string; indirizzoCompleto: string; };
+  cliente: { denominazione: string; codiceFiscale: string; indirizzoCompleto: string; };
 }
 
 export type DynamicElement = {

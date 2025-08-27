@@ -13,6 +13,6 @@ export class PdfDocument {
     addPage() { this.doc.addPage(); }
     setPage(n: number) { this.doc.setPage(n); }
     get pageCount() { return this.doc.getNumberOfPages(); }
-    saveNodeBuffer() { return this.doc.output('arraybuffer'); }
+    saveArrayBuffer() { return this.doc.output('arraybuffer'); }
     save(name: string) { this.doc.save(name); }
 }

@@ -1,0 +1,827 @@
+{
+  "versione": "0.1.1",
+  "impostazioniPagina": {
+    "fonts": [
+      {
+        "id": "default",
+        "nome": "Montserrat",
+        "dimensione": 9,
+        "colore": "#000000",
+        "style": "bold, normal",
+        "installPath": "./fonts/Montserrat-Bold.ttf, ./fonts/Montserrat-Regular.ttf"
+      },
+      {
+        "id": "pagine",
+        "nome": "Montserrat",
+        "dimensione": 5,
+        "colore": "#332233",
+        "style": "bold, normal",
+        "installPath": "./fonts/Montserrat-Bold.ttf, ./fonts/Montserrat-Regular.ttf"
+      },
+      {
+        "id": "smallItalic",
+        "nome": "MontserratItalic",
+        "dimensione": 9,
+        "colore": "#000000",
+        "style": "normal",
+        "installPath": "./fonts/Montserrat-Italic.ttf"
+      },
+      {
+        "id": "testoRosa",
+        "nome": "MonserratRosa",
+        "dimensione": 9,
+        "colore": "#e83b7a",
+        "style": "normal, bold",
+        "installPath": "./fonts/Montserrat-Regular.ttf, ./fonts/Montserrat-Bold.ttf"
+      },
+      {
+        "id": "testoAzzurro",
+        "nome": "MonserratAzzurro",
+        "dimensione": 9,
+        "colore": "#73c5c7",
+        "style": "normal, bold",
+        "installPath": "./fonts/Montserrat-Regular.ttf, ./fonts/Montserrat-Bold.ttf"
+      },
+      {
+        "id": "anchor",
+        "nome": "helvetica",
+        "dimensione": 9,
+        "colore": "#ffffff"
+      }
+    ],
+    "margini": {
+      "sx": 20,
+      "dx": 20,
+      "alto": 20,
+      "basso": 30
+    },
+    "interlinea": 1.1,
+    "staccoriga": 5,
+    "rientro": 3,
+    "box": {
+      "background": "#faffc7",
+      "raggio": 2,
+      "padding": 2,
+      "lineWidth": 0.12,
+      "lineColor": "#cc1269"
+    }
+  },
+  "contenuti": [
+    {
+      "immagine": {
+        "path": "./logo-contratto.png",
+        "posizione": [
+          0,
+          -3
+        ],
+        "dimensioni": [
+          58,
+          12
+        ],
+        "coeffDim": 0.042
+      },
+      "testo": [
+        "<|fontId: smallItalic;offsetX: 12; offsetY: 18; vAlign: hanging|>Sede Legale",
+        "<|offsetX: 12; vAlign: hanging|>Bnbkit Srl, Via Roma 2/15 | 16121 Genova(GE)",
+        "<|offsetX: 12; vAlign: hanging|>www.bnbkit.it | info@bnbkit.it | P.iva e CF 02872630997"
+      ]
+    },
+    {
+      "saltoRiga": 1.5
+    },
+    {
+      "testo": "<|fontId: testoAzzurro; offsetX: 55|>**CONTRATTO DI SERVIZIO**"
+    },
+    {
+      "testo": "<|offsetX: 73|>**TRA**"
+    },
+    {
+      "testo": "**Bnbkit S.r.l.,** con sede legale in Via Roma 2/15, Genova, C.F., P.IVA e numero di iscrizione al Registro delle Imprese di Genova 02872630997, di seguito denominato il **“Fornitore”** o **“Bnbkit”**,"
+    },
+    {
+      "testo": "<|offsetX: 75|>**E**"
+    },
+    {
+      "testo": "**$cliente:denominazione$,**con sede legale in $cliente:indirizzoCompleto$, C.F., P.IVA e numero di iscrizione al Registro delle Imprese di $cliente:codiceFiscale$, di seguito denominato il **“Cliente”** o **“$cliente:denominazione$”**."
+    },
+    {
+      "testo": "<|offsetX: 63|>**PREMESSO CHE**"
+    },
+    {
+      "punti": [
+        {
+          "titolo": "",
+          "sottopunti": [
+            {
+              "titolo": "",
+              "punto": "**A.**",
+              "contenuto": [
+                "<|offsetX: 5|>Bnbkit è una società specializzata nella gestione e distribuzione di articoli di biancheria a strutture ricettive e/o proprietari di immobili per locazioni a breve termine;"
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "**B.**",
+              "contenuto": [
+                "<|offsetX: 5|>$cliente:denominazione$ necessita di articoli di biancheria per garantire il servizio di accoglienza e soggiorno ai propri ospiti;"
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "**C.**",
+              "contenuto": [
+                "<|offsetX: 5|>Bnbkit intende distribuire a $cliente:denominazione$ articoli di biancheria ai termini e alle condizioni di cui al presente contratto (il **“Contratto”**) e alle condizioni generali di cui all’Allegato C."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "testo": "<|offsetX: 45|>**SI CONVIENE E SI STIPULA QUANTO SEGUE**"
+    },
+    {
+      "punti": [
+        {
+          "titolo": "",
+          "sottopunti": [
+            {
+              "titolo": "",
+              "punto": "**1.**",
+              "contenuto": [
+                "<|offsetX: 5|>**Premesse ed Allegati**"
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "1.1",
+              "contenuto": [
+                "<|offsetX: 5|>Le premesse e gli allegati del presente Contratto formano parte integrante dello stesso."
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "**2.**",
+              "contenuto": [
+                "<|offsetX: 5|>**Oggetto del contratto**"
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "2.1",
+              "contenuto": [
+                "<|offsetX: 5|>Il presente Contratto ha per oggetto la consegna e il ritiro da parte di Bnbkit a $cliente:denominazione$ di una borsa contenente gli articoli di biancheria (il “Kit”) di seguito indicati:"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_tabella": "MATERIALI"
+    },
+    {
+      "punti": [
+        { 
+          "titolo": "",
+          "sottopunti": [
+            {
+              "titolo": "",
+              "contenuto": [
+                "<|offsetX: 10|>Le borse utilizzate per la movimentazione dei Kit sono considerate parte integrante del Kit."
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "2.2",
+              "contenuto": [
+                "<|offsetX: 5|>Resta inteso che, la composizione del Kit potrà essere soggetta ad un adeguamento annuale agli stessi termini e condizioni di cui al paragrafo 5.3 del presente Contratto."
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "**3.**",
+              "contenuto": [
+                "<|offsetX: 5|>**Modalità dell’ordine del Kit e pagamento della cauzione**"
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "3.1",
+              "contenuto": [
+                "<|offsetX: 5|>Gli ordini dei Kit saranno effettuati dal Cliente tramite il portale dedicato “Bnbkit”, in cui il Cliente inserirà direttamente i dettagli dell’ordine ovvero tramite integrazione automatica con il “Channel Manager” del Cliente."
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "3.2",
+              "contenuto": [
+                "<|offsetX: 5|>Al momento dell’invio del primo ordine $cliente:denominazione$ dovrà versare $cauzioneContratto$, come garanzia per coprire eventuali danni, smarrimenti o furti degli articoli del Kit, nonché il mancato pagamento di qualsiasi importo dovuto a Bnbkit."
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "**4.**",
+              "contenuto": [
+                "<|offsetX: 5|>**Luogo di utilizzo**"
+              ]
+            },
+            {
+              "titolo": "",
+              "contenuto": [
+                "<|offsetX: 5|>I Kit dovranno circolare esclusivamente all’interno dei punti di consegna indicati dal cliente e non possono essere trasportati in magazzini diversi - non precedentemente comunicati - se non previo consenso di Bnbkit."
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "**5.**",
+              "contenuto": [
+                "<|offsetX: 5|>**Corrispettivo, sconto e adeguamento del corrispettivo**"
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "5.1",
+              "contenuto": [
+                "<|offsetX: 5|>Il corrispettivo per il servizio fornito da Bnbkit è riportato nel prospetto sottostante alla colonna **“Prezzo Kit €”**. Il Prezzo del Kit non include il costo della consegna del Kit, il quale sarà determinato al momento della registrazione del Cliente in base alle caratteristiche di ciascun punto di consegna."
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "5.2",
+              "contenuto": [
+                "<|offsetX: 5|>$cliente:denominazione$ avrà diritto a uno **sconto pari al** **$percSconto$%**  del valore indicato nel prospetto sottostante alla colonna **“Prezzo Kit €”**"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_saltoRiga": -28
+    },
+    {
+      "_tabella": "MATERIALIPRZ"
+    },
+    {
+      "punti": [
+        {
+          "titolo": "",
+          "sottopunti": [
+            {
+              "titolo": "",
+              "contenuto": [
+                "<|offsetX: 5|>Tutti gli importi riportati nel prospetto sono da intendersi espressi in Euro al netto dell'iva"
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "5.3",
+              "contenuto": [
+                "<|offsetX: 5|>Il Prezzo del Kit è valido a partire dalla data di sottoscrizione del presente Contratto e resterà in vigore fino al 31 dicembre dell’anno corrente. Resta inteso che, il Prezzo del Kit sarà soggetto ad un adeguamento annuale che avverrà a partire dal 1° gennaio dell’anno successivo. Il nuovo prezzo sarà comunicato al Cliente entro il 30 novembre dell’anno precedente, con effetto a partire dal 1° gennaio  dell’anno successivo."
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "**6.**",
+              "contenuto": [
+                "<|offsetX: 5|>**Modalità e termini di pagamento**"
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "6.1",
+              "contenuto": [
+                "<|offsetX: 5|>Il pagamento sarà $metodoPagamento$ La modalità e le coordinate di pagamento saranno espresse in fattura."
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "6.2",
+              "contenuto": [
+                "<|offsetX: 5|>Qualora, in caso di pagamento posticipato rispetto alla consegna, il Cliente non provveda al pagamento di quanto dovuto entro 10 (dieci) giorni di calendario rispetto alla scadenza di cui al precedente paragrafo 6.1, per gli ordini di Kit successivi, il Cliente perderà diritto all’applicazione dello sconto previsto al paragrafo 5.2 del presente Contratto e dovrà effettuare pagamento anticipato tramite carta di credito."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_saltoRiga": -1
+    },
+    {
+      "testo": "<|offsetX: 80|> * * * "
+    },
+    {
+      "testo": "**Elenco Allegati**"
+    },
+    {
+      "testo": "**Allegato C**"
+    },
+    {
+      "testo": "Condizioni generali di servizio"
+    },
+    {
+      "testo": "<|fontId: anchor|>__luogo__"
+    },
+    {
+      "testo": "<|fontId: anchor|>__data__"
+    },
+    {
+      "testo": "**Bnbkit S.r.l.**"
+    },
+    {
+      "testo": "<|offsetX: 80|> * * * "
+    },
+    {
+      "testo": "In segno di integrale ed incondizionata accettazione:"
+    },
+    {
+      "saltoRiga": 1
+    },
+    {
+      "testo": "<|fontId: anchor|>__firma_accettazione__"
+    },
+    {
+      "testo": "Ai sensi e per gli effetti dell’articolo 1341 del Codice Civile, $cliente:denominazione$ dichiara di approvare espressamente i seguenti articoli del Contratto: Articolo 3 (Modalità dell’ordine del Kit e pagamento della cauzione), Articolo 4 (Luogo di utilizzo), Articolo 5 (Corrispettivo, sconto e adeguamento del corrispettivo) e Articolo 6 (Modalità e termini di pagamento)."
+    },
+    {
+      "testo": "<|fontId: anchor|>__firma_approva1__"
+    },
+    {
+      "testo": "Ai sensi e per gli effetti dell’articolo 1341 del Codice Civile, $cliente:denominazione$ dichiara di approvare espressamente i seguenti articoli delle Condizioni Generali: Articolo 3 (Ordini dei Kit e cauzione), Articolo 4 (Metodo di pagamento), Articolo 5 (Consegna del Kit), Articolo 6 (Vizi degli articoli del Kit), Articolo 7 (Monitoraggio e ritiro del Kit), Articolo 8 (Durata del Contratto e risoluzione), Articolo 11 (Legge applicabile e foro competente)."
+    },
+    {
+      "testo": "<|fontId: anchor|>__firma_approva2__"
+    },
+    {
+      "saltoRiga": 1
+    },
+    {
+      "testo": "<|offsetX: 80|> * * * "
+    },
+    {
+      "saltoRiga": 1
+    },
+    {
+      "testo": "<|offsetX: 75|>**Allegato C**"
+    },
+    {
+      "testo": "<|offsetX: 55|>**CONDIZIONI GENERALI DI SERVIZIO**"
+    },
+    {
+      "punti": [
+        {
+          "titolo": "",
+          "sottopunti": [
+            {
+              "titolo": "",
+              "punto": "**1.**",
+              "contenuto": [
+                "<|offsetX: 5|>**Premesse**"
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "1.1",
+              "contenuto": [
+                "<|offsetX: 5|>Le presenti condizioni generali di servizio (le **“Condizioni Generali”**) disciplinano le modalità di distribuzione di articoli di biancheria (il **“Kit”**) da parte di Bnbkit S.r.l., con sede legale in Via Roma 2/15, Genova, C.F., P. IVA e numero di iscrizione al Registro delle Imprese di Genova 02872630997 (la **“Società”** o **“Bnbkit”**)."
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "1.2. ",
+              "contenuto": [
+                "<|offsetX: 5|>Tutti i rapporti contrattuali tra la Società e qualsiasi soggetto che usufruisca del servizio di distribuzione del Kit (il **“Cliente”**) sono regolati dalle presenti Condizioni Generali, le quali formano parte integrante e sostanziale del contratto di servizio sottoscritto tra la Società e il Cliente (il **“Contratto”**) e di ogni proposta, ordine e conferma di ordine del Kit."
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "**2.** ",
+              "contenuto": [
+                "<|offsetX: 5|>**Registrazione del Cliente**"
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "2.1 ",
+              "contenuto": [
+                "<|offsetX: 5|>Il Cliente dovrà registrarsi attraverso il portale dedicato “Bnbkit” fornendo tutte le informazioni richieste."
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "2.2 ",
+              "contenuto": [
+                "<|offsetX: 5|>Al momento della registrazione, il Cliente dovrà:"
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "<|offsetX: 5|>a. ",
+              "contenuto": [
+                "<|offsetX: 10|>indicare, in maniera dettagliata e corretta:"
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "<|offsetX: 10|>i. ",
+              "contenuto": [
+                "<|offsetX: 15|>i punti di consegna, compresi via, numero civico dell’immobile e altre informazioni rilevanti per il corretto recapito dei Kit;"
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "<|offsetX: 10|>ii. ",
+              "contenuto": [
+                "<|offsetX: 15|>le modalità di accesso ai punti di consegna, che potranno essere tramite duplicato della chiave e/o codice di accesso e/o utilizzo di una cassetta di sicurezza e/o di un locker;"
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "<|offsetX: 10|>iii. ",
+              "contenuto": [
+                "<|offsetX: 15|>la descrizione dell’area dedicata alla consegna del Kit nel luogo di consegna, specificando il luogo in cui il Kit dovrà essere collocato. A titolo esemplificativo e non esaustivo, il Cliente dovrà indicare se il Kit debba essere posizionato all’interno di un armadio, di un baule o in una specifica cantina;"
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "<|offsetX: 10|>iv. ",
+              "contenuto": [
+                "<|offsetX: 15|>le modalità di accesso all’area dedicata alla consegna del Kit di cui sopra al punto (iii) del presente paragrafo;"
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "<|offsetX: 5|>b. ",
+              "contenuto": [
+                "<|offsetX: 10|>fornire una fotografia dell’area in cui il Kit dovrà essere lasciato, al fine di garantire una corretta consegna."
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "**3.** ",
+              "contenuto": [
+                "<|offsetX: 5|>**Ordini dei Kit e cauzione**"
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "3.1 ",
+              "contenuto": [
+                "<|offsetX: 5|>Gli ordini dei Kit possono essere effettuati dal Cliente secondo le seguenti modalità:"
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "<|offsetX: 5|>a. ",
+              "contenuto": [
+                "<|offsetX: 10|>tramite il portale dedicato “Bnbkit”, in cui il Cliente potrà inserire direttamente i dettagli dell’ordine;"
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "<|offsetX: 5|>b. ",
+              "contenuto": [
+                "<|offsetX: 10|>tramite l’integrazione del portale dedicato ”Bnbkit” con il “Channel Manager” del Cliente, ossia tramite il sistema di prenotazione delle camere. Per ogni ordine il Cliente riceverà il riepilogo dell’ordine effettuato e potrà modificare le quantità proposte prima della conferma dell’ordine stesso o, in alternativa, dopo la conferma contattando tramite whatsapp il servizio clienti di Bnbkit."
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "<|offsetX: 5|>c. ",
+              "contenuto": [
+                "<|offsetX: 10|>La Società provvederà ad emettere e inviare la fattura al Cliente al termine di ogni mese. Eventuali contestazioni dovranno essere inviate per iscritto all’indirizzo email amministrazione@bnbkit.it entro 10 giorni dalla ricezione della stessa."
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "3.2 ",
+              "contenuto": [
+                "<|offsetX: 5|>La Società, a propria discrezione, potrà decidere di fornire, a titolo gratuito, 1 (uno) o più Kit aggiuntivi (i **“Kit Emergenza”**), necessari per la gestione di situazioni impreviste, quali a titolo esemplificativo e non esaustivo, la sostituzione di biancheria danneggiata e/o macchiata all’interno del Kit ordinati."
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "3.3 ",
+              "contenuto": [
+                "<|offsetX: 5|>Il Cliente, al momento dell’invio dell’ordine, dovrà versare $cauzioneAllegato$, il cui importo verrà stabilito nel Contratto (la **“Cauzione”**), come garanzia per coprire eventuali danni, smarrimenti o furti agli articoli del Kit, nonché il mancato pagamento di qualsiasi importo dovuto alla Società. L'importo della cauzione versata, sarà visibile in tempo reale, dal profilo utente della piattaforma bnbkit."
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "3.4 ",
+              "contenuto": [
+                "<|offsetX: 5|>La Cauzione sarà restituita al Cliente al momento della disdetta del servizio, previa verifica da parte della Società della restituzione integrale degli articoli del Kit ai termini e alle condizioni di cui all’Articolo 7 delle presenti Condizioni Generali. Nel caso in cui vengano riscontrati danni agli articoli dei Kit o qualora il Cliente non paghi il prezzo previsto dal Contratto, la Società tratterrà la Cauzione - se sufficiente - oppure provvederà al relativo addebito qualora la cauzione non fosse sufficiente."
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "**4.** ",
+              "contenuto": [
+                "<|offsetX: 5|>**Metodo di pagamento**"
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "4.1 ",
+              "contenuto": [
+                "<|offsetX: 5|>Il pagamento del prezzo indicato nel Contratto per il servizio sarà effettuato secondo una delle seguenti modalità che sarà specificamente individuata nel Contratto:"
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "<|offsetX: 5|>a. ",
+              "contenuto": [
+                "<|offsetX: 10|>carta di credito; l’addebito sulla carta di credito avverrà contestualmente all’evasione dell’ordine del Kit;"
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "<|offsetX: 5|>b. ",
+              "contenuto": [
+                "<|offsetX: 10|>addebito diretto Sepa; il Cliente autorizza la Società ad addebitare automaticamente l’importo dovuto sul proprio conto corrente bancario;"
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "<|offsetX: 5|>c. ",
+              "contenuto": [
+                "<|offsetX: 10|>bonifico bancario; il pagamento dovrà essere effettuato tramite bonifico bancario alle coordinate IBAN che saranno trasmesse dalla Società."
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "4.2 ",
+              "contenuto": [
+                "<|offsetX: 5|>Qualora il Cliente non provveda al pagamento del prezzo indicato nel Contratto entro 10 (dieci) giorni di calendario rispetto alla scadenza indicata nel Contratto, per gli ordini dei Kit successivi, il Cliente dovrà effettuare pagamento anticipato dell’importo tramite carta di credito. Tale modalità di pagamento anticipato resterà in vigore per tutti gli ordini successivi."
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "**5.** ",
+              "contenuto": [
+                "<|offsetX: 5|>**Consegna dei kit**"
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "5.1 ",
+              "contenuto": [
+                "<|offsetX: 5|>La Società, in base al luogo di utilizzo indicato nel Contratto, provvederà a comunicare al Cliente il giorno, la fascia oraria e le modalità di consegna dei Kit con un preavviso adeguato. La Società è autorizzata a modificare, qualora necessario, i giorni e gli orari di consegna avvisando tempestivamente il Cliente."
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "5.2 ",
+              "contenuto": [
+                "<|offsetX: 5|>Ai fini della corretta consegna dei Kit, il Cliente dovrà fornire tutte le informazioni necessarie e previste all’Articolo 2 delle presenti Condizioni Generali e garantire altresì alla Società l’accesso sia all’immobile indicato come luogo della consegna sia all’area dedicata alla consegna del Kit nell’immobile."
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "5.3 ",
+              "contenuto": [
+                "<|offsetX: 5|>In caso di mancata consegna o consegna errata causata da informazioni errate fornite dal Cliente o dalla modifica da parte di quest’ultimo delle modalità di accesso al luogo di consegna, senza preavviso a Bnbkit, il Cliente dovrà pagare alla Società il costo della consegna."
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "5.4 ",
+              "contenuto": [
+                "<|offsetX: 5|>In caso di mancata consegna o di consegna errata dovuta a cause imputabili alla Società, il Cliente dovrà avvisare tempestivamente il servizio clienti della Società entro le ore 15:00 dello stesso giorno. La Società si impegna a effettuare la consegna entro le ore 18:00 dello stesso giorno, fatto salvo che non vi siano cause impreviste che ne impediscano l’esecuzione. In ogni caso, la Società applicherà al Cliente uno sconto pari ad Euro 25,00 (venticinque/00) sul prezzo indicato nel Contratto per l’ordine di Kit successivo."
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "**6.** ",
+              "contenuto": [
+                "<|offsetX: 5|>**Vizi degli articoli del Kit**"
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "6.1 ",
+              "contenuto": [
+                "<|offsetX: 5|>Qualora un articolo del Kit presenti difetti di fabbricazione o, in ogni caso, vizi tali da renderlo inidoneo all’uso cui è destinato, il Cliente dovrà inserire tale articolo all’interno del sacchetto dedicato agli articoli difettosi fornito dalla Società al momento della consegna del Kit."
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "6.2 ",
+              "contenuto": [
+                "<|offsetX: 5|>La Società provvederà al ritiro del sacchetto contenente l’articolo difettoso e fornirà al Cliente nuovo articolo, in sostituzione di quello difettoso, senza alcun costo aggiuntivo. Qualora il Cliente abbia utilizzato gli articoli del Kit Emergenza per sostituire l’articolo difettoso, la Società provvederà alla consegna di un nuovo Kit Emergenza, senza alcun costo aggiuntivo."
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "6.2 ",
+              "contenuto": [
+                "<|offsetX: 5|>La Società provvederà al ritiro del sacchetto contenente l’articolo difettoso e fornirà al Cliente nuovo articolo, in sostituzione di quello difettoso, senza alcun costo aggiuntivo. Qualora il Cliente abbia utilizzato gli articoli del Kit Emergenza per sostituire l’articolo difettoso, la Società provvederà alla consegna di un nuovo Kit Emergenza, senza alcun costo aggiuntivo."
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "6.3 ",
+              "contenuto": [
+                "<|offsetX: 5|>Eventuali articoli difettosi che non siano stati segnalati attraverso la procedura prevista dal presente articolo non saranno sostituiti."
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "**7.** ",
+              "contenuto": [
+                "<|offsetX: 5|>**Monitoraggio e ritiro del Kit**"
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "7.1 ",
+              "contenuto": [
+                "<|offsetX: 5|>Gli articoli di biancheria dei Kit possono essere dotati di chip RFID (Radio Frequency Identification) per permettere il monitoraggio dei movimenti degli articoli del Kit da parte della Società."
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "7.2 ",
+              "contenuto": [
+                "<|offsetX: 5|>La Società provvederà al ritiro dei Kit utilizzati presso il luogo di utilizzo indicato ai sensi dell’Articolo 2 delle presenti Condizioni Generali."
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "7.3 ",
+              "contenuto": [
+                "<|offsetX: 5|>I Kit saranno ritirati esclusivamente in forma completa, includendo tutti gli articoli originariamente forniti e indicati nel Contratto, senza possibilità di ritiro di articoli singoli. Resta inteso che, le borse utilizzate per la movimentazione dei Kit sono considerate parte integrante del Kit e devono essere restituite insieme agli altri articoli del Kit indicati nel Contratto."
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "7.4 ",
+              "contenuto": [
+                "<|offsetX: 5|>In ogni caso, la Società, al momento del ritiro, controllerà la presenza di tutti gli articoli indicati nel Contratto e inclusi nel Kit, per verificare che tutti i prodotti siano stati restituiti correttamente."
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "7.5 ",
+              "contenuto": [
+                "<|offsetX: 5|>In caso di articoli del Kit mancanti, la Società provvederà a notificare tale mancanza al Cliente, utilizzando il portale dedicato “Bnbkit” o tramite e-mail e ad addebitare l’importo degli articoli mancanti secondo quanto previsto dal successivo paragrafo 7.6 delle presenti Condizioni Generali, trattenendo l’importo corrispondente dalla Cauzione."
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "7.6 ",
+              "contenuto": [
+                "<|offsetX: 5|>Gli articoli del **Kit non restituiti saranno addebitati** al Cliente secondo i valori convenzionali di seguito riportati:"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_tabella": "CAUZIONI"
+    },
+    {
+      "punti": [
+        {
+          "titolo": "",
+          "sottopunti": [
+            {
+              "titolo": "",
+              "contenuto": [
+                "<|offsetX: 5|>Resta inteso che gli importi sopra indicati si intendono espressi in Euro, al netto di IVA."
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "**8.** ",
+              "contenuto": [
+                "<|offsetX: 5|>**Durata del Contratto e risoluzione**"
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "8.1 ",
+              "contenuto": [
+                "<|offsetX: 5|>Il Contratto avrà durata di 12 (dodici) mesi, decorrenti dalla data di sottoscrizione del Contratto. Alla scadenza, il Contratto si intenderà tacitamente rinnovato per un ulteriore periodo di 12 (dodici) mesi, e così di seguito, salva disdetta da comunicarsi almeno 30 (trenta) giorni prima di ciascuna scadenza."
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "8.2 ",
+              "contenuto": [
+                "<|offsetX: 5|>La Società potrà in qualsiasi momento comunicare la risoluzione del Contratto ex art. 1456 del Codice Civile mediante comunicazione scritta al Cliente e con effetto dalla data che la Società indicherà nella stessa comunicazione, in caso di:"
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "<|offsetX: 5|>a. ",
+              "contenuto": [
+                "<|offsetX: 10|>ritardo nel pagamento del prezzo dovuto alla Società oltre 30 (trenta) giorni dal termine stabilito nel Contratto;"
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "<|offsetX: 5|>b. ",
+              "contenuto": [
+                "<|offsetX: 10|>violazione, da parte del Cliente, di una o più delle condizioni contrattuali stabilite nelle presenti Condizioni Generali."
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "8.3 ",
+              "contenuto": [
+                "<|offsetX: 5|>Qualora la Società violi una o più delle condizioni contrattuali stabilite nelle presenti Condizioni Generali, il Cliente avrà il diritto di risolvere il Contratto, previa comunicazione scritta alla Società. In tal caso, il Cliente dovrà in ogni caso pagare tutti gli importi dovuti alla Società fino alla data della risoluzione."
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "8.4 ",
+              "contenuto": [
+                "<|offsetX: 5|>In caso di risoluzione del Contratto per i motivi di cui sopra ai paragrafi 8.2 e 8.3, il Cliente dovrà restituire i Kit alla Società entro 30 (trenta) giorni di calendario dalla data di ricevimento della comunicazione di risoluzione del Contratto in un unico punto di consegna indicato dalla Società. Decorso il termine di 30 (trenta) giorni, qualora i Kit non siano stati restituiti, la Società considererà tali Kit come smarriti. In tal caso, la Società addebiterà al Cliente il valore convenzionale di vendita dei Kit, secondo quanto previsto al paragrafo 7.6 delle presenti Condizioni Generali."
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "**9.** ",
+              "contenuto": [
+                "<|offsetX: 5|>**Limitazioni di responsabilità**"
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "9.1 ",
+              "contenuto": [
+                "<|offsetX: 5|>La Società esonera il Cliente da qualsiasi responsabilità per danni, incidenti o infortuni che possano essere subiti dai dipendenti, collaboratori o agenti della Società nello svolgimento delle attività oggetto delle presenti Condizioni Generali."
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "9.2 ",
+              "contenuto": [
+                "<|offsetX: 5|>La Società si impegna a manlevare e tenere indenne il Cliente da qualsiasi reclamo, azione legale, richiesta di risarcimento o altra pretesa derivante da danni, incidenti o infortuni subiti dai propri dipendenti durante lo svolgimento delle attività."
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "**10.** ",
+              "contenuto": [
+                "<|offsetX: 5|>**Divieti e limitazioni**"
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "10.1 ",
+              "contenuto": [
+                "<|offsetX: 5|>La Società non potrà in alcun modo:"
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "<|offsetX: 5|>a. ",
+              "contenuto": [
+                "<|offsetX: 10|>promuovere la propria attività all’interno delle strutture del Cliente, ivi inclusi, a titolo esemplificativo ma non esaustivo, l’apposizione di cartelli, manifesti, loghi, adesivi, la distribuzione di biglietti da visita o di altro materiale promozionale;"
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "<|offsetX: 5|>b. ",
+              "contenuto": [
+                "<|offsetX: 10|>svolgere alcun servizio fotografico o registrare video all’interno delle strutture del Cliente, ad eccezione delle foto scattate dagli operatori della Società per indicare il corretto posizionamento dei Kit nei locali indicati dal Cliente."
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "10.2 ",
+              "contenuto": [
+                "<|offsetX: 5|>Salvo espressa autorizzazione rilasciata per iscritto dal Cliente, la Società non potrà rivolgersi al proprietario dell’immobile, né direttamente né indirettamente, in merito a qualsiasi questione relativa a tale immobile, né potrà fornire a quest’ultimo informazioni relative all’immobile di cui sia venuto a conoscenza durante lo svolgimento dell’attività. In caso di violazione di tale obbligo, la Società dovrà pagare al Cliente un importo equivalente a quanto il Cliente ha corrisposto alla Società, con riferimento a tale immobile, nei 3 (tre) mesi antecedenti alla data di violazione di tale obbligo."
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "**11.** ",
+              "contenuto": [
+                "<|offsetX: 5|>**Legge applicabile e foro competente**"
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "11.1 ",
+              "contenuto": [
+                "<|offsetX: 5|>Il Contratto e le presenti Condizioni Generali sono regolati dalla legge italiana."
+              ]
+            },
+            {
+              "titolo": "",
+              "punto": "11.2 ",
+              "contenuto": [
+                "<|offsetX: 5|>Eventuali controversie derivanti dall’interpretazione, dalla validità e/o dall’esecuzione delle presenti Condizioni Generali e/o del Contratto saranno soggette alla competenza giurisdizionale territoriale obbligatoria del foro di Milano."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

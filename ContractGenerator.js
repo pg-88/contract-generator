@@ -302,7 +302,6 @@ var DocumentGenerator = /** @class */ (function () {
                         return [3 /*break*/, 8];
                     case 7:
                         error_2 = _b.sent();
-                        console.error(error_2);
                         throw error_2;
                     case 8: return [2 /*return*/];
                 }

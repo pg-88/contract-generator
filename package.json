@@ -6,9 +6,11 @@
   "types": "index.d.ts",
   "scripts": {
     "release": "standard-version",
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "cd tests/contract && tsc test.ts && node test.js",
     "clean": "rm -rf dist",
     "build": "npm run clean && tsc",
+    "clean:win": "powershell -Command \"Remove-Item -Recurse -Force dist \"",
+    "build:win": "npm run clean:win && tsc",
     "prepublishOnly": "npm run build"
   },
   "keywords": [],

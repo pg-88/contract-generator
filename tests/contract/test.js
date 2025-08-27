@@ -37,76 +37,77 @@ var __generator = (this && this.__generator) || function (thisArg, body) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 var ContractGenerator_1 = require("../../ContractGenerator");
+var DocumentGenerator_1 = require("../../DocumentGenerator");
+var params = {
+    nomeFile: "Documento Generato.pdf",
+    // allegaDocDopo: "",
+    // allegaDocPrima: "",
+    numPagina: {
+        label: "Pag",
+        fontId: "testiPiccoli",
+        totPages: "di"
+    },
+    parti: {
+        fornitore: {
+            denominazione: "Supplier Co",
+            codiceFiscale: "123456789",
+            indirizzoCompleto: "Via Supplier, 1, 00100 Roma"
+        },
+        cliente: {
+            denominazione: "Acme Corp",
+            codiceFiscale: "987654321",
+            indirizzoCompleto: "Via Client, 2, 20100 Milano"
+        }
+    },
+    tipOutput: 'd', // 'f' to open in a new window for visual inspection.
+    dynamicFields: {
+        numeroContratto: 'ABC123',
+        data: new Date().toLocaleDateString('it-IT', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+        })
+    },
+    dynamicElements: {
+        TABLE1: {
+            type: 'table',
+            config: {
+                head: [['Column 1', 'Column 2']],
+                body: [
+                    ['Row 1, Col 1', 'Row 1, Col 2'],
+                    ['Row 2, Col 1', 'Row 2, Col 2'],
+                    ['Row 3, Col 1', 'Row 3, Col 2'],
+                    ['Row 4, Col 1', 'Row 4, Col 2'],
+                    ['Row 5, Col 1', 'Row 5, Col 2'],
+                    ['Row 6, Col 1', 'Row 6, Col 2'],
+                    ['Row 7, Col 1', 'Row 7, Col 2'],
+                    ['Row 8, Col 1', 'Row 8, Col 2'],
+                    ['Row 9, Col 1', 'Row 9, Col 2']
+                ],
+                theme: 'plain',
+                headStyles: {
+                    fillColor: "#9aa0ff",
+                },
+                columnStyles: {
+                    0: {
+                        fontStyle: 'bold'
+                    }
+                },
+                styles: {
+                    lineWidth: 0.01,
+                    lineColor: 50
+                }
+            }
+        }
+    }
+};
 function testDocumentGenerator() {
     return __awaiter(this, void 0, void 0, function () {
-        var generator, params, output, error_1;
+        var generator, output, error_1;
         return __generator(this, function (_a) {
             switch (_a.label) {
                 case 0:
                     generator = new ContractGenerator_1.DocumentGenerator('test.json');
-                    params = {
-                        nomeFile: "Documento Generato.pdf",
-                        // allegaDocDopo: "",
-                        // allegaDocPrima: "",
-                        numPagina: {
-                            label: "Pag",
-                            fontId: "testiPiccoli",
-                            totPages: "di"
-                        },
-                        parti: {
-                            fornitore: {
-                                denominazione: "Supplier Co",
-                                codiceFiscale: "123456789",
-                                indirizzoCompleto: "Via Supplier, 1, 00100 Roma"
-                            },
-                            cliente: {
-                                denominazione: "Acme Corp",
-                                codiceFiscale: "987654321",
-                                indirizzoCompleto: "Via Client, 2, 20100 Milano"
-                            }
-                        },
-                        tipOutput: 'd', // 'f' to open in a new window for visual inspection.
-                        dynamicFields: {
-                            numeroContratto: 'ABC123',
-                            data: new Date().toLocaleDateString('it-IT', {
-                                day: 'numeric',
-                                month: 'long',
-                                year: 'numeric'
-                            })
-                        },
-                        dynamicElements: {
-                            TABLE1: {
-                                type: 'table',
-                                config: {
-                                    head: [['Column 1', 'Column 2']],
-                                    body: [
-                                        ['Row 1, Col 1', 'Row 1, Col 2'],
-                                        ['Row 2, Col 1', 'Row 2, Col 2'],
-                                        ['Row 3, Col 1', 'Row 3, Col 2'],
-                                        ['Row 4, Col 1', 'Row 4, Col 2'],
-                                        ['Row 5, Col 1', 'Row 5, Col 2'],
-                                        ['Row 6, Col 1', 'Row 6, Col 2'],
-                                        ['Row 7, Col 1', 'Row 7, Col 2'],
-                                        ['Row 8, Col 1', 'Row 8, Col 2'],
-                                        ['Row 9, Col 1', 'Row 9, Col 2']
-                                    ],
-                                    theme: 'plain',
-                                    headStyles: {
-                                        fillColor: "#9aa0ff",
-                                    },
-                                    columnStyles: {
-                                        0: {
-                                            fontStyle: 'bold'
-                                        }
-                                    },
-                                    styles: {
-                                        lineWidth: 0.01,
-                                        lineColor: 50
-                                    }
-                                }
-                            }
-                        }
-                    };
                     _a.label = 1;
                 case 1:
                     _a.trys.push([1, 3, , 4]);
@@ -125,4 +126,23 @@ function testDocumentGenerator() {
     });
 }
 // Run the test.
-testDocumentGenerator();
+// testDocumentGenerator();
+// New code testing
+function newDocumentGenerator() {
+    return __awaiter(this, void 0, void 0, function () {
+        var doc0;
+        return __generator(this, function (_a) {
+            switch (_a.label) {
+                case 0:
+                    doc0 = new DocumentGenerator_1.DocumentGenerator('contratto_bnbkit_test.json');
+                    // const doc1 = new DocGen('testPDF_1.pdf');
+                    return [4 /*yield*/, doc0.generateDocument(params)];
+                case 1:
+                    // const doc1 = new DocGen('testPDF_1.pdf');
+                    _a.sent();
+                    return [2 /*return*/];
+            }
+        });
+    });
+}
+newDocumentGenerator();
